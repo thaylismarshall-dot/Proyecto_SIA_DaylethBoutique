@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayleth Boutique — Comercio Electrónico & Gestión de Pedidos</title>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --bg-pastel: #fdf7f9;
+      --surface: #ffffff;
+      --rose-soft: #f9e4ec;
+      --rose-accent: #e598b2;
+      --rose-dark: #9e3b52;
+      --rose-alert-bg: #fde8ec;
+      --rose-alert-text: #8f2d44;
+      --lavender-soft: #efe9fa;
+      --lavender-accent: #b8a4e3;
+      --mint-soft: #e3f5ee;
+      --mint-accent: #4fa382;
+      --peach-soft: #feefe4;
+      --peach-accent: #ebb288;
+      --text-main: #3c2f36;
+      --text-muted: #786670;
+      --border-pastel: #eddbe3;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 8px 24px rgba(158, 59, 82, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-pastel);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .policy-bar {
+      background: linear-gradient(90deg, var(--rose-soft), var(--lavender-soft));
+      border-bottom: 1px solid var(--border-pastel);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .policy-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--rose-dark);
+      border: 1px solid var(--border-pastel);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-left: 6px;
+      font-size: 0.76rem;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-pastel);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(60, 47, 54, 0.04);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose-soft), var(--lavender-soft));
+      border: 1px solid var(--rose-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border-pastel);
+      background: var(--bg-pastel);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--rose-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-accent);
+      color: #463270;
+    }
+
+    .cart-trigger {
+      background: var(--rose-dark);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+    }
+
+    .alert-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .alert-banner.show {
+      display: flex;
+    }
+
+    .alert-banner.error {
+      background: var(--rose-alert-bg);
+      color: var(--rose-alert-text);
+      border-color: #f0b2c0;
+    }
+
+    .alert-banner.success {
+      background: var(--mint-soft);
+      color: #235c46;
+      border-color: #a8dfc9;
+    }
+
+    .alert-banner.info {
+      background: var(--lavender-soft);
+      color: #44316b;
+      border-color: #cbbaf0;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--rose-soft), var(--lavender-soft) 55%, var(--mint-soft));
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--rose-dark);
+      border: 1px solid var(--rose-accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h2 {
+      font-size: 1.6rem;
+      color: var(--rose-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-card p {
+      color: var(--text-main);
+      max-width: 780px;
+      margin-bottom: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--rose-dark);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--rose-dark);
+      border: 1px solid var(--rose-accent);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .mv-card {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mv-card.mission {
+      border-top: 4px solid var(--rose-accent);
+    }
+
+    .mv-card.vision {
+      border-top: 4px solid var(--lavender-accent);
+    }
+
+    .mv-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .mv-card.mission .mv-badge {
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+    }
+
+    .mv-card.vision .mv-badge {
+      background: var(--lavender-soft);
+      color: #463270;
+    }
+
+    .mv-card h3 {
+      font-size: 1.12rem;
+      color: var(--rose-dark);
+      margin-bottom: 8px;
+    }
+
+    .mv-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .summary-box h3 {
+      font-size: 0.98rem;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .summary-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .home-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 22px;
+    }
+
+    .home-panel h3 {
+      font-size: 1.08rem;
+      color: var(--rose-dark);
+      margin-bottom: 12px;
+    }
+
+    .category-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .cat-tile {
+      background: var(--bg-pastel);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-tile:hover {
+      background: var(--rose-soft);
+      border-color: var(--rose-accent);
+    }
+
+    .cat-tile strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .cat-tile span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--bg-pastel);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--lavender-soft);
+      color: #463270;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .step-card h4 {
+      font-size: 0.92rem;
+      color: var(--rose-dark);
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .catalog-header {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      padding: 8px 12px;
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      min-width: 240px;
+      background: var(--bg-pastel);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-pastel);
+      background: var(--bg-pastel);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--rose-soft);
+      border-color: var(--rose-accent);
+      color: var(--rose-dark);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--rose-dark);
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: #4b3675;
+    }
+
+    .tag-cat.prod {
+      background: var(--mint-soft);
+      color: #245c47;
+    }
+
+    .tag-quota {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .item-code {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .item-card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .item-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .item-actions-row {
+      border-top: 1px dashed var(--border-pastel);
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-tag {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .qty-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-input-card {
+      width: 54px;
+      padding: 5px 6px;
+      border: 1px solid var(--border-pastel);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .btn-add {
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      border: 1px solid var(--rose-accent);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-add:hover {
+      background: var(--rose-accent);
+      color: #ffffff;
+    }
+
+    .btn-add:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .checkout-card {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .checkout-note {
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-accent);
+      color: #3d2c63;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .sim-warning {
+      background: var(--peach-soft);
+      border: 1px solid var(--peach-accent);
+      color: #7a3e16;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .order-recap {
+      background: var(--bg-pastel);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .pay-box {
+      background: var(--rose-soft);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pay-box h4 {
+      font-size: 0.92rem;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    .checkout-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-confirm-pay {
+      background: var(--mint-accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reject-pay {
+      background: var(--rose-alert-bg);
+      color: var(--rose-alert-text);
+      border: 1px solid #f0b2c0;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      border-left: 4px solid var(--rose-accent);
+    }
+
+    .kpi-card.lav { border-left-color: var(--lavender-accent); }
+    .kpi-card.mint { border-left-color: var(--mint-accent); }
+    .kpi-card.peach { border-left-color: var(--peach-accent); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .orders-table-wrap {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+    }
+
+    .orders-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .orders-table-wrap h3 {
+      font-size: 1.05rem;
+      color: var(--rose-dark);
+    }
+
+    table.orders-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    table.orders-table th,
+    table.orders-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-pastel);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.orders-table th {
+      background: var(--bg-pastel);
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+
+    .mail-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .mail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mail-list,
+    .mail-viewer {
+      background: var(--surface);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mail-entry {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-pastel);
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .mail-entry.selected {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-accent);
+    }
+
+    .mail-paper {
+      border: 1px solid var(--border-pastel);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      background: #ffffff;
+      margin-top: 10px;
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .status-tag.ok {
+      background: var(--mint-soft);
+      color: #215742;
+    }
+
+    .status-tag.pending {
+      background: var(--peach-soft);
+      color: #8a4b1f;
+    }
+
+    .status-tag.no {
+      background: var(--rose-alert-bg);
+      color: var(--rose-alert-text);
+    }
+
+    .mail-action-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--peach-soft);
+      border: 1px solid var(--peach-accent);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-deadline-badge {
+      background: var(--rose-alert-bg);
+      color: var(--rose-alert-text);
+      border: 1px solid #f0b2c0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: default;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 47, 54, 0.35);
+      display: none;
+      justify-content: flex-end;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .cart-row {
+      border: 1px solid var(--border-pastel);
+      background: var(--bg-pastel);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border-pastel);
+      background: #ffffff;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-remove-item {
+      margin-left: auto;
+      background: var(--rose-alert-bg);
+      color: var(--rose-alert-text);
+      border: 1px solid #f0b2c0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="policy-bar">
+    ENTORNO DE PRUEBA · Política comercial: Máximo 3 unidades por categoría.
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-badge">DB</div>
+        <div>
+          <h1>Dayleth Boutique</h1>
+          <span>Módulo E-Commerce</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="inicio" onclick="navigateTo('inicio')">Inicio</button>
+        <button class="nav-btn" data-view="catalogo" onclick="navigateTo('catalogo')">Catálogo</button>
+        <button class="nav-btn" data-view="checkout" onclick="navigateTo('checkout')">Checkout Simulado</button>
+        <button class="nav-btn" data-view="correo" onclick="navigateTo('correo')">Pedidos, Correo &amp; BI (<span id="navMailCount">0</span>)</button>
+      </nav>
+
+      <button class="cart-trigger" onclick="toggleCart(true)">
+        Carrito (<span id="navCartCount">0</span>) · $<span id="navCartTotal">0.00</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alertBanner" class="alert-banner" role="alert">
+      <span id="alertText"></span>
+      <button onclick="hideAlert()" style="background:none;border:none;font-weight:800;cursor:pointer;color:inherit;">✕</button>
+    </div>
+
+    <!-- VISTA INICIO -->
+    <section id="view-inicio" class="view-section active">
+      <div class="hero-card">
+        <span class="hero-badge">Sistemas de Información Avanzada </span>
+        <h2>Bienvenida a Dayleth Boutique</h2>
+        <p>
+          Permite consultar prendas en tonos pastel y servicios personalizados de moda, gestionar un carrito con validaciones comerciales, registrar pedidos simulados con constancia verificable y analizar indicadores clave.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigateTo('catalogo')">Explorar Catálogo </button>
+          <button class="btn-secondary" onclick="toggleCart(true)">Abrir Carrito</button>
+          <button class="btn-secondary" onclick="navigateTo('correo')">Consultar Pedidos</button>
+        </div>
+      </div>
+
+      <div class="mv-grid">
+        <div class="mv-card mission">
+          <h3>Misión </h3>
+          <p>
+            Ofrecer prendas en tonos pastel y servicios de moda personalizados con calidez, detalle y excelencia, brindando una experiencia de compra digital cercana, clara y confiable desde el catálogo hasta la confirmación de cada pedido.
+          </p>
+        </div>
+        <div class="mv-card vision">
+          <h3>Visión</h3>
+          <p>
+            Consolidarnos como una boutique referente en moda y asesoría de estilo personalizada, reconocida por la calidad de nuestras piezas, el trato humano y una atención digital ágil y transparente con trazabilidad completa.
+          </p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <h3>Modelo Comercial </h3>
+          <p>Venta directa de la boutique al consumidor final sin intermediarios, integrando productos físicos y servicios de estilismo.</p>
+        </div>
+        <div class="summary-box">
+          <h3>Reglas Económicas</h3>
+          <p>Precios unitarios en USD, subtotal calculado dinámicamente, impuesto IVA (15%) explicitado y validación estricta de cupo/stock y tope de 3 ítems por categoría.</p>
+        </div>
+        <div class="summary-box">
+          <h3>Confirmación Simulada en 24h</h3>
+          <p>Al registrar un pedido de prueba se genera un código único (PED-XXXX), se envía notificación por correo y se habilita la confirmación dentro de un plazo de 24 horas.</p>
+        </div>
+      </div>
+
+      <div class="home-panel">
+        <h3>Categorías del Catálogo </h3>
+        <div class="category-tiles">
+          <button class="cat-tile" onclick="openCategory('servicio', 'Asesoría')">
+            <strong>Asesoría</strong>
+            <span>Color y estilo</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('servicio', 'Confección y Ajustes')">
+            <strong>Confección y Ajustes</strong>
+            <span>Entalle y diseño a medida</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('servicio', 'Estilismo')">
+            <strong>Estilismo</strong>
+            <span>Outfits para eventos</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('servicio', 'Regalos y Empaque')">
+            <strong>Regalos y Empaque</strong>
+            <span>Caja y dedicatoria</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('producto', 'Blusas')">
+            <strong>Blusas</strong>
+            <span>Gasa y lino en tonos suaves</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('producto', 'Vestidos')">
+            <strong>Vestidos</strong>
+            <span>Midi y plisados delicados</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('producto', 'Abrigos')">
+            <strong>Abrigos</strong>
+            <span>Cárdigans tejidos pastel</span>
+          </button>
+          <button class="cat-tile" onclick="openCategory('producto', 'Accesorios')">
+            <strong>Accesorios</strong>
+            <span>Bolsos, lazos y pañuelos</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-panel">
+        <h3>Flujo Operativo de Compra </h3>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">Paso 1 </span>
+            <h4>Consulta y Selección</h4>
+            <p>Explora el catálogo, elige cantidad deseada y agrega ítems validando disponibilidad y límite por categoría.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Paso 2 </span>
+            <h4>Gestión de Carrito</h4>
+            <p>Modifica cantidades, elimina artículos y verifica el resumen económico con Subtotal, IVA (15%) y Total.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Paso 3 </span>
+            <h4>Checkout Simulado</h4>
+            <p>Ingresa datos ficticios de contacto, elige canal (Web / WhatsApp / Instagram) y simula el pago.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Paso 4 </span>
+            <h4>Registro y Trazabilidad</h4>
+            <p>Consulta el pedido guardado en almacenamiento local, confirma dentro de 24h y revisa indicadores BI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA CATÁLOGO -->
+    <section id="view-catalogo" class="view-section">
+      <div class="catalog-header">
+        <div class="catalog-toolbar">
+          <div>
+            <strong>Catálogo Consultable — Dayleth Boutique </strong>
+            <p style="font-size:0.83rem;color:var(--text-muted);margin-top:2px;">
+              Puedes elegir cantidad antes de agregar; se bloquean valores inválidos o superiores al stock/límite (máx. 3 por categoría).
+            </p>
+          </div>
+          <input
+            type="text"
+            id="catalogSearch"
+            class="search-box"
+            placeholder="Buscar prenda, servicio o código..."
+            oninput="renderCatalogCards()"
+          />
+        </div>
+
+        <div class="filter-group" id="serviceFilters"></div>
+        <div class="filter-group" id="productFilters"></div>
+      </div>
+
+      <div class="section-title">
+        <span>Servicios Disponibles en la Boutique</span>
+        <span style="font-size:0.8rem;color:var(--text-muted);" id="srvCountLabel"></span>
+      </div>
+      <div class="cards-grid" id="servicesGrid"></div>
+
+      <div class="section-title" style="margin-top:26px;">
+        <span>Productos y Prendas</span>
+        <span style="font-size:0.8rem;color:var(--text-muted);" id="prdCountLabel"></span>
+      </div>
+      <div class="cards-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- VISTA CHECKOUT & PAGO SIMULADO -->
+    <section id="view-checkout" class="view-section">
+      <div class="checkout-card">
+        <div class="checkout-note">
+          CHECKOUT Y CONFIRMACIÓN SIMULADA: Completa tus datos de prueba, selecciona el canal de origen y registra el resultado simulado de pago.
+        </div>
+
+        <div class="sim-warning">
+          AVISO DE SEGURIDAD Y PRIVACIDAD: Esta transacción es <strong>100% SIMULADA</strong> con fines académicos. Una confirmación de pedido no acredita pago bancario real. No ingreses cédulas, tarjetas ni datos sensibles reales.
+        </div>
+
+        <div class="order-recap" id="checkoutSummaryBox">
+          Tu carrito está vacío. Agrega productos o servicios desde el catálogo antes de confirmar.
+        </div>
+
+        <form id="checkoutForm" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="cliName">Nombre completo </label>
+              <input id="cliName" type="text" placeholder="Ej. Camila Paredes" required />
+            </div>
+            <div class="field">
+              <label for="cliEmail">Correo electrónico válido </label>
+              <input id="cliEmail" type="email" placeholder="cliente@correo.com" required />
+            </div>
+            <div class="field">
+              <label for="cliPhone">Teléfono de contacto </label>
+              <input id="cliPhone" type="tel" placeholder="Ej. 0991234567" required />
+            </div>
+            <div class="field">
+              <label for="orderChannel">Canal de pedido </label>
+              <select id="orderChannel">
+                <option value="Catálogo Web">Catálogo Web</option>
+                <option value="Instagram Boutique">Instagram Boutique</option>
+                <option value="WhatsApp Asesoría">WhatsApp Asesoría</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="payType">Medio de pago simulado</label>
+              <select id="payType" onchange="switchPaymentFields()">
+                <option value="Tarjeta">Tarjeta </option>
+                <option value="Cuenta">Transferencia Bancaria</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cardPaymentFields" class="pay-box">
+            <h4>Datos Simulados — Tarjeta de Prueba (No usar datos reales)</h4>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="field">
+                <label for="cardNumber">Número de tarjeta </label>
+                <input id="cardNumber" type="text" maxlength="19" placeholder="4000 0000 0000 0001" />
+              </div>
+              <div class="field">
+                <label for="cardHolder">Titular </label>
+                <input id="cardHolder" type="text" placeholder="Ej. Camila Paredes" />
+              </div>
+              <div class="field">
+                <label for="cardExpiry">Vencimiento y código prueba </label>
+                <input id="cardExpiry" type="text" placeholder="12/28 · 000" />
+              </div>
+            </div>
+          </div>
+
+          <div id="bankPaymentFields" class="pay-box" style="display:none;">
+            <h4>Datos Simulados — Transferencia Bancaria de Prueba</h4>
+            <div class="form-grid" style="margin-bottom:0;">
+              <div class="field">
+                <label for="bankName">Banco </label>
+                <input id="bankName" type="text" placeholder="Ej. Banco Demo Ecuador" />
+              </div>
+              <div class="field">
+                <label for="bankAccount">Cuenta </label>
+                <input id="bankAccount" type="text" placeholder="Ej. 0001234567" />
+              </div>
+              <div class="field">
+                <label for="transferRef">Referencia </label>
+                <input id="transferRef" type="text" placeholder="Ej. SIM-984512" />
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-buttons">
+            <button type="button" class="btn-confirm-pay" id="btnSubmitApprove" onclick="processOrderDecision('CONFIRMADO')">
+              Confirmar Pedido Simulado (Pago Aprobado)
+            </button>
+            <button type="button" class="btn-reject-pay" id="btnSubmitReject" onclick="processOrderDecision('RECHAZADO')">
+              Simular Pago Rechazado
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VISTA PEDIDOS, CORREO -->
+    <section id="view-correo" class="view-section">
+      <!-- PANEL DE INDICADORES  -->
+      <div class="kpi-grid" id="biKpiGrid">
+        <div class="kpi-card">
+          <div class="kpi-label">Pedidos Registrados</div>
+          <div class="kpi-value" id="kpiTotalOrders">0</div>
+          <div class="kpi-sub" id="kpiConfirmedSub">0 confirmados · 0 pendientes · 0 rechazados</div>
+        </div>
+        <div class="kpi-card mint">
+          <div class="kpi-label">Ventas Confirmadas (USD)</div>
+          <div class="kpi-value" id="kpiConfirmedSales">$0.00</div>
+          <div class="kpi-sub">Incluye IVA 15% en órdenes confirmadas</div>
+        </div>
+        <div class="kpi-card lav">
+          <div class="kpi-label">Ticket Promedio </div>
+          <div class="kpi-value" id="kpiAvgTicket">$0.00</div>
+          <div class="kpi-sub">Ventas confirmadas / pedidos confirmados</div>
+        </div>
+        <div class="kpi-card peach">
+          <div class="kpi-label">Canal Principal </div>
+          <div class="kpi-value" id="kpiTopChannel" style="font-size:1.15rem;">Sin datos</div>
+          <div class="kpi-sub" id="kpiChannelBreakdown">Distribución por canal de ingreso</div>
+        </div>
+      </div>
+
+      <div class="mail-layout">
+        <div class="mail-list">
+          <strong style="display:block;margin-bottom:10px;color:var(--rose-dark);">Constancias y Correos Enviados</strong>
+          <div id="mailListView"></div>
+        </div>
+
+        <div class="mail-viewer" id="mailDetailView"></div>
+      </div>
+
+      <div class="orders-table-wrap">
+        <div class="orders-header-bar">
+          <h3>Registro de Pedidos Simulados </h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="exportOrdersCSV()">
+              Exportar CSV 
+            </button>
+            <button type="button" class="btn-reject-pay" style="padding:6px 12px;font-size:0.8rem;" onclick="resetDemoData()">
+              Reiniciar Datos de Prueba
+            </button>
+          </div>
+        </div>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Identificador</th>
+              <th>Fecha</th>
+              <th>Cliente / Canal</th>
+              <th>Detalle de Ítems</th>
+              <th>Estado</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr>
+              <td colspan="6" style="color:var(--text-muted);">Aún no se han registrado pedidos simulados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PANEL LATERAL CARRITO -->
+  <div id="cartDrawer" class="drawer-backdrop" onclick="if(event.target===this) toggleCart(false)">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="color:var(--rose-dark);font-size:1.05rem;">Tu Carrito de Compra </strong>
+          <button onclick="toggleCart(false)" style="background:none;border:none;font-size:1.1rem;cursor:pointer;">✕</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">
+          Modifica cantidades o elimina artículos.
+        </p>
+        <div id="cartItemsContainer"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--border-pastel);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;">
+          <span>Subtotal:</span>
+          <strong>$<span id="drawerSubtotal">0.00</span></strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;">
+          <span>IVA (15%):</span>
+          <strong>$<span id="drawerTax">0.00</span></strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:1rem;color:var(--rose-dark);margin-bottom:12px;">
+          <strong>Total a Pagar:</strong>
+          <strong>$<span id="drawerTotal">0.00</span></strong>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-bottom:8px;" onclick="goToCheckout()">Continuar a Checkout Simulado</button>
+        <button class="btn-secondary" style="width:100%;padding:7px;font-size:0.8rem;" onclick="clearCart()">Vaciar Carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (typeof emailjs !== "undefined") {
+      emailjs.init({
+        publicKey: "K7JBX2VLLkMkHBhR"
+      });
+    }
+
+    const EMAILJS_SERVICE_ID = "service_qcasq8u";
+    const EMAILJS_TEMPLATE_ID = "template_4u2gioi";
+    const STORAGE_KEY = "dayleth_boutique_orders_u2_v1";
+    const STOCK_STORAGE_KEY = "dayleth_boutique_stock_u2_v1";
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
+    const MAX_PER_CATEGORY = 3;
+    const TAX_RATE = 0.15;
+
+    const initialBoutiqueServices = [
+      {
+        id: "SRV-01",
+        kind: "Servicio",
+        name: "Asesoría de Color & Estilo Pastel",
+        category: "Asesoría",
+        price: 20.00,
+        quota: 8,
+        description: "Sesión personalizada para combinar tonos rosa empolvado, lavanda, menta y durazno."
+      },
+      {
+        id: "SRV-02",
+        kind: "Servicio",
+        name: "Ajuste de Largo y Entalle",
+        category: "Confección y Ajustes",
+        price: 12.00,
+        quota: 10,
+        description: "Entalle preciso de vestidos, blusas y faldas con acabado delicado."
+      },
+      {
+        id: "SRV-03",
+        kind: "Servicio",
+        name: "Confección a Medida de Temporada",
+        category: "Confección y Ajustes",
+        price: 55.00,
+        quota: 5,
+        description: "Diseño y confección exclusiva en telas pastel seleccionadas."
+      },
+      {
+        id: "SRV-04",
+        kind: "Servicio",
+        name: "Estilismo Completo para Eventos",
+        category: "Estilismo",
+        price: 35.00,
+        quota: 6,
+        description: "Armado de outfit completo con accesorios y calzado para celebraciones."
+      },
+      {
+        id: "SRV-05",
+        kind: "Servicio",
+        name: "Empaque Boutique de Regalo & Dedicatoria",
+        category: "Regalos y Empaque",
+        price: 6.50,
+        quota: 15,
+        description: "Caja rígida pastel, papel seda perfumado, lazo satinado y tarjeta caligrafiada."
+      }
+    ];
+
+    const initialBoutiqueProducts = [
+      {
+        id: "PRD-01",
+        kind: "Producto",
+        name: "Blusa Gasa Rosa Empolvado",
+        category: "Blusas",
+        price: 26.00,
+        quota: 12,
+        description: "Blusa ligera con mangas abullonadas y botones nacarados."
+      },
+      {
+        id: "PRD-02",
+        kind: "Producto",
+        name: "Blusa Lino Menta Suave",
+        category: "Blusas",
+        price: 28.50,
+        quota: 9,
+        description: "Corte fresco cuello V en tono verde menta pastel."
+      },
+      {
+        id: "PRD-03",
+        kind: "Producto",
+        name: "Vestido Midi Lavanda Sereno",
+        category: "Vestidos",
+        price: 44.00,
+        quota: 7,
+        description: "Caída fluida con cintura marcada y forro suave."
+      },
+      {
+        id: "PRD-04",
+        kind: "Producto",
+        name: "Vestido Plisado Durazno",
+        category: "Vestidos",
+        price: 48.00,
+        quota: 6,
+        description: "Diseño romántico ideal para eventos de día."
+      },
+      {
+        id: "PRD-05",
+        kind: "Producto",
+        name: "Cárdigan Tejido Vainilla",
+        category: "Abrigos",
+        price: 34.00,
+        quota: 10,
+        description: "Tejido suave de punto fino en tono crema pastel."
+      },
+      {
+        id: "PRD-06",
+        kind: "Producto",
+        name: "Bolso Mini Quilted Lila",
+        category: "Accesorios",
+        price: 31.00,
+        quota: 8,
+        description: "Bolso acolchado con cadena dorada y broche imantado."
+      },
+      {
+        id: "PRD-07",
+        kind: "Producto",
+        name: "Set Scrunchies & Pañuelo Seda Pastel",
+        category: "Accesorios",
+        price: 14.50,
+        quota: 14,
+        description: "Trío de accesorios satinados en rosa, lila y celeste."
+      }
+    ];
+
+    let boutiqueServices = JSON.parse(JSON.stringify(initialBoutiqueServices));
+    let boutiqueProducts = JSON.parse(JSON.stringify(initialBoutiqueProducts));
+
+    // Restaurar stock persistido si existe
+    const savedStock = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "null");
+    if (savedStock) {
+      boutiqueServices.forEach((s) => {
+        if (typeof savedStock[s.id] === "number") s.quota = savedStock[s.id];
+      });
+      boutiqueProducts.forEach((p) => {
+        if (typeof savedStock[p.id] === "number") p.quota = savedStock[p.id];
+      });
+    }
+
+    let srvFilter = "Todos";
+    let prdFilter = "Todas";
+    let emailsSent = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let orderNumber = emailsSent.length + 1;
+    let cartItems = [];
+    let selectedMailId = emailsSent.length > 0 ? emailsSent[0].id : null;
+    let isSubmittingOrder = false;
+
+    function allCatalogItems() {
+      return [...boutiqueServices, ...boutiqueProducts];
+    }
+
+    function saveStockState() {
+      const stockMap = {};
+      allCatalogItems().forEach((item) => {
+        stockMap[item.id] = item.quota;
+      });
+      localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(stockMap));
+    }
+
+    function saveEmailsState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(emailsSent));
+    }
+
+    function checkExpiredOrders() {
+      const now = Date.now();
+      let changed = false;
+      emailsSent.forEach((m) => {
+        if (m.status === "PENDIENTE DE CONFIRMACIÓN" && m.expiresAt && now > m.expiresAt) {
+          m.status = "RECHAZADO";
+          m.paymentResult = "RECHAZADO (Plazo de 24 horas vencido)";
+          m.rejectionReason = "Plazo de 24 horas vencido sin confirmación del cliente.";
+          changed = true;
+        }
+      });
+      if (changed) saveEmailsState();
+    }
+
+    function formatRemainingTime(expiresAt) {
+      const diff = expiresAt - Date.now();
+      if (diff <= 0) return "0h 0m (Vencido)";
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      return `${hrs}h ${mins}m restantes`;
+    }
+
+    function showAlert(msg, type = "error") {
+      const banner = document.getElementById("alertBanner");
+      const text = document.getElementById("alertText");
+      banner.className = `alert-banner show ${type}`;
+      text.textContent = msg;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function hideAlert() {
+      document.getElementById("alertBanner").className = "alert-banner";
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      if (viewName === "checkout") {
+        renderCheckoutRecap();
+      }
+      if (viewName === "correo") {
+        renderMailPage();
+      }
+    }
+
+    function openCategory(kind, cat) {
+      if (kind === "servicio") {
+        srvFilter = cat;
+        prdFilter = "Todas";
+      } else {
+        prdFilter = cat;
+        srvFilter = "Todos";
+      }
+      renderAll();
+      navigateTo("catalogo");
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function countByCategory(category) {
+      return cartItems
+        .filter((item) => item.category === category)
+        .reduce((acc, item) => acc + item.quantity, 0);
+    }
+
+    function addToCart(itemId) {
+      const item = allCatalogItems().find((x) => x.id === itemId);
+      if (!item) return;
+
+      const qtyInput = document.getElementById(`qty-input-${itemId}`);
+      const rawQty = qtyInput ? Number(qtyInput.value) : 1;
+
+      // Validar cantidades negativas, cero o no enteras
+      if (!Number.isInteger(rawQty) || rawQty <= 0) {
+        showAlert(
+          `Validación comercial: La cantidad para "${item.name}" debe ser un número entero mayor a cero (no se permiten ceros ni negativos).`,
+          "error"
+        );
+        if (qtyInput) qtyInput.value = 1;
+        return;
+      }
+
+      if (item.quota <= 0) {
+        showAlert(`Stock agotado: "${item.name}" no tiene disponibilidad en este momento.`, "error");
+        return;
+      }
+
+      const existing = cartItems.find((x) => x.id === itemId);
+      const currentItemQty = existing ? existing.quantity : 0;
+
+      // Validar stock/cupo disponible
+      if (currentItemQty + rawQty > item.quota) {
+        showAlert(
+          `Stock insuficiente: Solo hay ${item.quota} unidades disponibles de "${item.name}" (ya tienes ${currentItemQty} en el carrito).`,
+          "error"
+        );
+        return;
+      }
+
+      //  Validar política comercial de máximo 3 por categoría
+      const currentInCategory = countByCategory(item.category);
+      if (currentInCategory + rawQty > MAX_PER_CATEGORY) {
+        showAlert(
+          `Política comercial: Solo se permite un máximo de ${MAX_PER_CATEGORY} prendas o servicios en la categoría "${item.category}". Actualmente llevas ${currentInCategory}.`,
+          "error"
+        );
+        return;
+      }
+
+      if (existing) {
+        existing.quantity += rawQty;
+      } else {
+        cartItems.push({
+          id: item.id,
+          kind: item.kind,
+          name: item.name,
+          category: item.category,
+          price: item.price,
+          quantity: rawQty
+        });
+      }
+
+      if (qtyInput) qtyInput.value = 1;
+      showAlert(
+        `Agregado al carrito: ${rawQty} × ${item.name} (${currentInCategory + rawQty}/${MAX_PER_CATEGORY} en ${item.category}).`,
+        "success"
+      );
+      renderAll();
+    }
+
+    function changeQty(itemId, delta) {
+      const idx = cartItems.findIndex((x) => x.id === itemId);
+      if (idx === -1) return;
+
+      const entry = cartItems[idx];
+      const catalogRef = allCatalogItems().find((x) => x.id === itemId);
+
+      if (delta > 0) {
+        const catTotal = countByCategory(entry.category);
+        if (catTotal >= MAX_PER_CATEGORY) {
+          showAlert(
+            `Política comercial: Máximo ${MAX_PER_CATEGORY} ítems por categoría ("${entry.category}").`,
+            "error"
+          );
+          return;
+        }
+        if (catalogRef && entry.quantity + 1 > catalogRef.quota) {
+          showAlert(`Disponibilidad máxima alcanzada (${catalogRef.quota} unid.) para "${entry.name}".`, "error");
+          return;
+        }
+        entry.quantity += 1;
+      } else {
+        entry.quantity -= 1;
+        if (entry.quantity <= 0) {
+          cartItems.splice(idx, 1);
+          showAlert(`Artículo retirado del carrito: ${entry.name}.`, "info");
+        }
+      }
+
+      renderAll();
+    }
+
+    function setDirectCartQty(itemId, newVal) {
+      const idx = cartItems.findIndex((x) => x.id === itemId);
+      if (idx === -1) return;
+
+      const entry = cartItems[idx];
+      const parsed = Number(newVal);
+      const catalogRef = allCatalogItems().find((x) => x.id === itemId);
+
+      if (!Number.isInteger(parsed) || parsed <= 0) {
+        showAlert("Cantidad inválida: debe ser mayor a cero. Usa el botón Eliminar si deseas quitar el producto.", "error");
+        renderCartDrawer();
+        return;
+      }
+
+      if (catalogRef && parsed > catalogRef.quota) {
+        showAlert(`Stock insuficiente: "${entry.name}" solo dispone de ${catalogRef.quota} unidades.`, "error");
+        renderCartDrawer();
+        return;
+      }
+
+      const otherInCat = countByCategory(entry.category) - entry.quantity;
+      if (otherInCat + parsed > MAX_PER_CATEGORY) {
+        showAlert(`Política comercial: Máximo ${MAX_PER_CATEGORY} unidades en la categoría "${entry.category}".`, "error");
+        renderCartDrawer();
+        return;
+      }
+
+      entry.quantity = parsed;
+      renderAll();
+    }
+
+    function removeFromCart(itemId) {
+      const idx = cartItems.findIndex((x) => x.id === itemId);
+      if (idx === -1) return;
+      const removed = cartItems[idx];
+      cartItems.splice(idx, 1);
+      showAlert(`Eliminado del carrito: ${removed.name}. Totales recalculados.`, "info");
+      renderAll();
+    }
+
+    function clearCart() {
+      if (cartItems.length === 0) return;
+      cartItems = [];
+      showAlert("Carrito vaciado correctamente.", "info");
+      renderAll();
+    }
+
+    function computeTotals() {
+      const subtotal = Number(
+        cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0).toFixed(2)
+      );
+      const tax = Number((subtotal * TAX_RATE).toFixed(2));
+      const total = Number((subtotal + tax).toFixed(2));
+      return { subtotal, tax, total };
+    }
+
+    function goToCheckout() {
+      if (cartItems.length === 0) {
+        showAlert("Carrito vacío: Agrega al menos una prenda o servicio antes de continuar al checkout.", "error");
+        return;
+      }
+      toggleCart(false);
+      showAlert(
+        "Revisa el resumen económico de tu pedido, ingresa datos de prueba y registra el pago simulado.",
+        "info"
+      );
+      navigateTo("checkout");
+    }
+
+    function switchPaymentFields() {
+      const type = document.getElementById("payType").value;
+      document.getElementById("cardPaymentFields").style.display = type === "Tarjeta" ? "block" : "none";
+      document.getElementById("bankPaymentFields").style.display = type === "Cuenta" ? "block" : "none";
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function confirmOrderByClient(mailId) {
+      checkExpiredOrders();
+      const mail = emailsSent.find((m) => m.id === mailId);
+      if (!mail) return;
+
+      if (mail.status === "RECHAZADO") {
+        showAlert("Este pedido ya fue rechazado porque venció el plazo de 24 horas o el pago fue rechazado.", "error");
+        renderAll();
+        return;
+      }
+
+      if (mail.status === "CONFIRMADO") {
+        showAlert(`El ${mail.orderCode} ya se encontraba confirmado.`, "info");
+        return;
+      }
+
+      // Verificar disponibilidad actual antes de descontar stock definitivamente
+      for (const item of mail.items) {
+        const ref = allCatalogItems().find((x) => x.id === item.id);
+        if (!ref || ref.quota < item.quantity) {
+          showAlert(
+            `No se puede confirmar ${mail.orderCode}: stock insuficiente actual para "${item.name}".`,
+            "error"
+          );
+          return;
+        }
+      }
+
+      mail.items.forEach((item) => {
+        const ref = allCatalogItems().find((x) => x.id === item.id);
+        if (ref) {
+          ref.quota -= item.quantity;
+        }
+      });
+
+      mail.status = "CONFIRMADO";
+      mail.paymentResult = "PAGO SIMULADO APROBADO Y CONFIRMADO";
+      mail.confirmedAt = new Date().toLocaleString("es-EC");
+      saveStockState();
+      saveEmailsState();
+
+      selectedMailId = mail.id;
+      showAlert(`¡Pedido confirmado! El ${mail.orderCode} quedó registrado y el inventario fue actualizado.`, "success");
+      renderAll();
+      navigateTo("correo");
+    }
+
+    async function processOrderDecision(decision) {
+      if (isSubmittingOrder) return;
+
+      if (cartItems.length === 0) {
+        showAlert("No tienes prendas o servicios en el carrito para procesar el pedido.", "error");
+        return;
+      }
+
+      // Re-validar integridad de precios y stock contra el catálogo fuente (Control de integridad)
+      for (const cartItem of cartItems) {
+        const catalogRef = allCatalogItems().find((x) => x.id === cartItem.id);
+        if (!catalogRef || cartItem.quantity <= 0 || cartItem.quantity > catalogRef.quota) {
+          showAlert(`Error de integridad: "${cartItem.name}" excede el stock disponible actual.`, "error");
+          return;
+        }
+        cartItem.price = catalogRef.price;
+      }
+
+      const cliName = document.getElementById("cliName").value.trim();
+      const cliEmail = document.getElementById("cliEmail").value.trim();
+      const cliPhone = document.getElementById("cliPhone").value.trim();
+      const orderChannel = document.getElementById("orderChannel").value;
+      const payType = document.getElementById("payType").value;
+
+      if (!cliName || !cliPhone) {
+        showAlert("Dato obligatorio: Ingresa el nombre completo y teléfono de contacto.", "error");
+        return;
+      }
+
+      if (!isValidEmail(cliEmail)) {
+        showAlert("Dato inválido: Ingresa un correo electrónico válido para recibir la constancia del pedido.", "error");
+        document.getElementById("cliEmail").focus();
+        return;
+      }
+
+      let paymentDetailText = "";
+      if (payType === "Tarjeta") {
+        const cardNum = document.getElementById("cardNumber").value.trim();
+        const cardHolder = document.getElementById("cardHolder").value.trim();
+        const cardExpiry = document.getElementById("cardExpiry").value.trim();
+        if (!cardNum || !cardHolder || !cardExpiry) {
+          showAlert("Dato obligatorio: Completa los datos simulados de la tarjeta de prueba.", "error");
+          return;
+        }
+        paymentDetailText = `Tarjeta Simulada (${cardHolder})`;
+      } else {
+        const bankName = document.getElementById("bankName").value.trim();
+        const bankAccount = document.getElementById("bankAccount").value.trim();
+        const transferRef = document.getElementById("transferRef").value.trim();
+        if (!bankName || !bankAccount || !transferRef) {
+          showAlert("Dato obligatorio: Completa los datos simulados de transferencia bancaria.", "error");
+          return;
+        }
+        paymentDetailText = `Transferencia Simulada (${bankName} · Ref: ${transferRef})`;
+      }
+
+      isSubmittingOrder = true;
+      const btnApprove = document.getElementById("btnSubmitApprove");
+      const btnReject = document.getElementById("btnSubmitReject");
+      btnApprove.disabled = true;
+      btnReject.disabled = true;
+
+      const { subtotal, tax, total } = computeTotals();
+      const code = `PED-${String(orderNumber).padStart(4, "0")}`;
+      const now = Date.now();
+      const dateStr = new Date(now).toLocaleString("es-EC");
+      const expiresAt = now + TWENTY_FOUR_HOURS_MS;
+      const snapshot = cartItems.map((i) => ({ ...i }));
+      const mailId = `MAIL-${now}`;
+      const itemsText = snapshot
+        .map((i) => `[${i.kind}] ${i.name} (${i.category}) x${i.quantity} - $${(i.price * i.quantity).toFixed(2)}`)
+        .join(" | ");
+
+      const initialStatus = decision === "CONFIRMADO" ? "PENDIENTE DE CONFIRMACIÓN" : "RECHAZADO";
+      const paymentResultLabel =
+        decision === "CONFIRMADO"
+          ? "PAGO SIMULADO APROBADO (Pendiente confirmación final en 24h)"
+          : "PAGO SIMULADO RECHAZADO";
+
+      const basePageUrl = window.location.href.split("#")[0].split("?")[0];
+      const confirmLink = `${basePageUrl}?confirmar=${encodeURIComponent(mailId)}#correo`;
+
+      let emailDeliveryNote = "Correo real enviado vía EmailJS.";
+      try {
+        if (typeof emailjs !== "undefined") {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: cliEmail,
+            to_name: cliName,
+            phone: cliPhone,
+            order_code: code,
+            order_status: initialStatus,
+            paid_detail: paymentDetailText,
+            items_summary: itemsText,
+            total_amount: `$${total.toFixed(2)}`,
+            confirm_url: confirmLink
+          });
+        } else {
+          emailDeliveryNote = "Constancia registrada localmente (modo sin conexión externa).";
+        }
+      } catch (err) {
+        console.warn("Aviso EmailJS (se conserva el registro local del pedido):", err);
+        emailDeliveryNote = "Constancia registrada en el sistema (servicio de correo externo no disponible en este entorno).";
+      }
+
+      if (decision === "CONFIRMADO") {
+        emailsSent.unshift({
+          id: mailId,
+          status: "PENDIENTE DE CONFIRMACIÓN",
+          paymentResult: paymentResultLabel,
+          to: cliEmail,
+          customer: cliName,
+          phone: cliPhone,
+          channel: orderChannel,
+          paymentDetail: paymentDetailText,
+          orderCode: code,
+          itemsSummary: itemsText,
+          date: dateStr,
+          createdAt: now,
+          expiresAt: expiresAt,
+          subtotal,
+          tax,
+          total,
+          items: snapshot
+        });
+
+        selectedMailId = mailId;
+        orderNumber += 1;
+        cartItems = [];
+        saveEmailsState();
+
+        showAlert(
+          `Constancia generada (${code}) por $${total.toFixed(2)}. ${emailDeliveryNote} Pulsa "Confirmar pedido" para finalizar la validación.`,
+          "info"
+        );
+      } else {
+        emailsSent.unshift({
+          id: mailId,
+          status: "RECHAZADO",
+          paymentResult: paymentResultLabel,
+          rejectionReason: "Pago simulado marcado como rechazado en el checkout.",
+          to: cliEmail,
+          customer: cliName,
+          phone: cliPhone,
+          channel: orderChannel,
+          paymentDetail: paymentDetailText,
+          orderCode: code,
+          itemsSummary: itemsText,
+          date: dateStr,
+          createdAt: now,
+          subtotal,
+          tax,
+          total,
+          items: snapshot
+        });
+
+        selectedMailId = mailId;
+        orderNumber += 1;
+        saveEmailsState();
+
+        showAlert(
+          `Pedido simulado rechazado (${code}). ${emailDeliveryNote}`,
+          "error"
+        );
+      }
+
+      isSubmittingOrder = false;
+      btnApprove.disabled = false;
+      btnReject.disabled = false;
+
+      renderAll();
+      navigateTo("correo");
+    }
+
+    function renderFilters() {
+      const srvCats = ["Todos", ...new Set(boutiqueServices.map((s) => s.category))];
+      document.getElementById("serviceFilters").innerHTML =
+        `<span style="font-size:0.8rem;font-weight:700;">Servicios:</span>` +
+        srvCats
+          .map(
+            (cat) =>
+              `<button class="chip-btn ${srvFilter === cat ? "active" : ""}" onclick="setSrvFilter('${cat}')">${cat}</button>`
+          )
+          .join("");
+
+      const prdCats = ["Todas", ...new Set(boutiqueProducts.map((p) => p.category))];
+      document.getElementById("productFilters").innerHTML =
+        `<span style="font-size:0.8rem;font-weight:700;">Productos:</span>` +
+        prdCats
+          .map(
+            (cat) =>
+              `<button class="chip-btn ${prdFilter === cat ? "active" : ""}" onclick="setPrdFilter('${cat}')">${cat}</button>`
+          )
+          .join("");
+    }
+
+    function setSrvFilter(cat) {
+      srvFilter = cat;
+      renderAll();
+    }
+
+    function setPrdFilter(cat) {
+      prdFilter = cat;
+      renderAll();
+    }
+
+    function renderCatalogCards() {
+      const query = (document.getElementById("catalogSearch")?.value || "").trim().toLowerCase();
+
+      const filteredSrvs = boutiqueServices.filter((s) => {
+        const matchCat = srvFilter === "Todos" || s.category === srvFilter;
+        const matchText =
+          !query ||
+          s.name.toLowerCase().includes(query) ||
+          s.id.toLowerCase().includes(query) ||
+          s.category.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("srvCountLabel").textContent = `${filteredSrvs.length} servicio(s) visible(s)`;
+
+      document.getElementById("servicesGrid").innerHTML = filteredSrvs
+        .map((s) => {
+          const inCat = countByCategory(s.category);
+          const maxed = inCat >= MAX_PER_CATEGORY || s.quota <= 0;
+          return `
+            <article class="item-card">
+              <div>
+                <div class="item-top">
+                  <span class="tag-cat">${s.category}</span>
+                  <span class="tag-quota">Cupo: ${s.quota} · Cat: ${inCat}/${MAX_PER_CATEGORY}</span>
+                </div>
+                <div class="item-code">${s.id}</div>
+                <h4>${s.name}</h4>
+                <p>${s.description}</p>
+              </div>
+              <div class="item-actions-row">
+                <span class="price-tag">$${s.price.toFixed(2)}</span>
+                <div class="qty-inline">
+                  <input
+                    type="number"
+                    id="qty-input-${s.id}"
+                    class="qty-input-card"
+                    value="1"
+                    min="1"
+                    max="${s.quota}"
+                    aria-label="Cantidad para ${s.name}"
+                    ${maxed ? "disabled" : ""}
+                  />
+                  <button class="btn-add" ${maxed ? "disabled" : ""} onclick="addToCart('${s.id}')">
+                    ${s.quota <= 0 ? "Agotado" : inCat >= MAX_PER_CATEGORY ? "Tope 3/3" : "Agregar"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      const filteredPrds = boutiqueProducts.filter((p) => {
+        const matchCat = prdFilter === "Todas" || p.category === prdFilter;
+        const matchText =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.id.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      document.getElementById("prdCountLabel").textContent = `${filteredPrds.length} producto(s) visible(s)`;
+
+      document.getElementById("productsGrid").innerHTML = filteredPrds
+        .map((p) => {
+          const inCat = countByCategory(p.category);
+          const maxed = inCat >= MAX_PER_CATEGORY || p.quota <= 0;
+          return `
+            <article class="item-card">
+              <div>
+                <div class="item-top">
+                  <span class="tag-cat prod">${p.category}</span>
+                  <span class="tag-quota">Stock: ${p.quota} · Cat: ${inCat}/${MAX_PER_CATEGORY}</span>
+                </div>
+                <div class="item-code">${p.id}</div>
+                <h4>${p.name}</h4>
+                <p>${p.description}</p>
+              </div>
+              <div class="item-actions-row">
+                <span class="price-tag">$${p.price.toFixed(2)}</span>
+                <div class="qty-inline">
+                  <input
+                    type="number"
+                    id="qty-input-${p.id}"
+                    class="qty-input-card"
+                    value="1"
+                    min="1"
+                    max="${p.quota}"
+                    aria-label="Cantidad para ${p.name}"
+                    ${maxed ? "disabled" : ""}
+                  />
+                  <button class="btn-add" ${maxed ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                    ${p.quota <= 0 ? "Agotado" : inCat >= MAX_PER_CATEGORY ? "Tope 3/3" : "Agregar"}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCartDrawer() {
+      const totalUnits = cartItems.reduce((sum, i) => sum + i.quantity, 0);
+      const { subtotal, tax, total } = computeTotals();
+
+      document.getElementById("navCartCount").textContent = String(totalUnits);
+      document.getElementById("navCartTotal").textContent = total.toFixed(2);
+      document.getElementById("drawerSubtotal").textContent = subtotal.toFixed(2);
+      document.getElementById("drawerTax").textContent = tax.toFixed(2);
+      document.getElementById("drawerTotal").textContent = total.toFixed(2);
+
+      const box = document.getElementById("cartItemsContainer");
+      if (cartItems.length === 0) {
+        box.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">Aún no has agregado prendas ni servicios al carrito.</p>`;
+        return;
+      }
+
+      box.innerHTML = cartItems
+        .map(
+          (i) => `
+          <div class="cart-row">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <strong style="font-size:0.86rem;">${i.name}</strong>
+              <strong style="font-size:0.86rem;color:var(--rose-dark);">$${(i.price * i.quantity).toFixed(2)}</strong>
+            </div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">${i.id} · ${i.kind} · Cat.: ${i.category} · $${i.price.toFixed(2)} c/u</div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty('${i.id}', -1)" title="Disminuir cantidad">-</button>
+              <input
+                type="number"
+                value="${i.quantity}"
+                min="1"
+                max="${MAX_PER_CATEGORY}"
+                style="width:46px;text-align:center;border:1px solid var(--border-pastel);border-radius:6px;font-weight:700;font-size:0.82rem;padding:2px;"
+                onchange="setDirectCartQty('${i.id}', this.value)"
+              />
+              <button class="qty-btn" onclick="changeQty('${i.id}', 1)" title="Aumentar cantidad">+</button>
+              <button class="btn-remove-item" onclick="removeFromCart('${i.id}')">Eliminar</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderCheckoutRecap() {
+      const box = document.getElementById("checkoutSummaryBox");
+      if (cartItems.length === 0) {
+        box.innerHTML = `Tu carrito está vacío. Agrega productos o servicios desde el catálogo antes de confirmar.`;
+        return;
+      }
+
+      const { subtotal, tax, total } = computeTotals();
+      const lines = cartItems
+        .map(
+          (i) =>
+            `<li><strong>[${i.id} · ${i.kind}] ${i.name}</strong> (${i.category}) — ${i.quantity} × $${i.price.toFixed(2)} = <strong>$${(i.price * i.quantity).toFixed(2)}</strong></li>`
+        )
+        .join("");
+
+      box.innerHTML = `
+        <strong>Resumen Económico del Pedido (${cartItems.reduce((a, b) => a + b.quantity, 0)} unidades):</strong>
+        <ul style="margin:6px 0 8px 18px;">${lines}</ul>
+        <div>Subtotal: <strong>$${subtotal.toFixed(2)}</strong> · IVA (15%): <strong>$${tax.toFixed(2)}</strong> · Total Simulado: <strong>$${total.toFixed(2)}</strong></div>
+      `;
+    }
+
+    function pickMail(id) {
+      selectedMailId = id;
+      renderMailPage();
+    }
+
+    function renderBIIndicators() {
+      const totalOrders = emailsSent.length;
+      const confirmedOrders = emailsSent.filter((m) => m.status === "CONFIRMADO");
+      const pendingOrders = emailsSent.filter((m) => m.status === "PENDIENTE DE CONFIRMACIÓN");
+      const rejectedOrders = emailsSent.filter((m) => m.status === "RECHAZADO");
+
+      const confirmedSales = confirmedOrders.reduce((acc, m) => acc + Number(m.total || 0), 0);
+      const avgTicket = confirmedOrders.length > 0 ? confirmedSales / confirmedOrders.length : 0;
+
+      const channelCounts = {};
+      emailsSent.forEach((m) => {
+        const ch = m.channel || "Catálogo Web";
+        channelCounts[ch] = (channelCounts[ch] || 0) + 1;
+      });
+
+      let topChannel = "Sin datos";
+      let topCount = 0;
+      Object.entries(channelCounts).forEach(([ch, cnt]) => {
+        if (cnt > topCount) {
+          topChannel = ch;
+          topCount = cnt;
+        }
+      });
+
+      const breakdownText =
+        Object.keys(channelCounts).length > 0
+          ? Object.entries(channelCounts)
+              .map(([ch, cnt]) => `${ch}: ${cnt}`)
+              .join(" · ")
+          : "Sin pedidos registrados";
+
+      document.getElementById("kpiTotalOrders").textContent = String(totalOrders);
+      document.getElementById("kpiConfirmedSub").textContent = `${confirmedOrders.length} confirmados · ${pendingOrders.length} pendientes · ${rejectedOrders.length} rechazados`;
+      document.getElementById("kpiConfirmedSales").textContent = `$${confirmedSales.toFixed(2)}`;
+      document.getElementById("kpiAvgTicket").textContent = `$${avgTicket.toFixed(2)}`;
+      document.getElementById("kpiTopChannel").textContent = topChannel;
+      document.getElementById("kpiChannelBreakdown").textContent = breakdownText;
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersTableBody");
+      if (!tbody) return;
+
+      if (emailsSent.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" style="color:var(--text-muted);">Aún no se han registrado pedidos simulados.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = emailsSent
+        .map((m) => {
+          const detailText =
+            m.itemsSummary ||
+            m.items
+              .map((i) => `[${i.kind}] ${i.name} (${i.category}) x${i.quantity}`)
+              .join(" | ");
+          const badgeClass =
+            m.status === "CONFIRMADO" ? "ok" : m.status === "PENDIENTE DE CONFIRMACIÓN" ? "pending" : "no";
+
+          return `
+            <tr>
+              <td><strong>${m.orderCode}</strong></td>
+              <td>${m.date}</td>
+              <td><strong>${m.customer}</strong><br><span style="font-size:0.75rem;color:var(--text-muted);">${m.channel || "Catálogo Web"}</span></td>
+              <td>${detailText}</td>
+              <td><span class="status-tag ${badgeClass}">${m.status}</span></td>
+              <td><strong>$${m.total.toFixed(2)}</strong></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function exportOrdersCSV() {
+      if (emailsSent.length === 0) {
+        showAlert("No hay pedidos registrados para exportar.", "error");
+        return;
+      }
+      const headers = ["ID_Pedido", "Fecha", "Cliente", "Correo", "Canal", "Estado", "Subtotal", "IVA_15", "Total", "Detalle"];
+      const rows = emailsSent.map((m) => [
+        m.orderCode,
+        `"${m.date}"`,
+        `"${m.customer}"`,
+        `"${m.to}"`,
+        `"${m.channel || "Catálogo Web"}"`,
+        `"${m.status}"`,
+        m.subtotal.toFixed(2),
+        m.tax.toFixed(2),
+        m.total.toFixed(2),
+        `"${(m.itemsSummary || "").replace(/"/g, "'")}"`
+      ]);
+      const csvContent = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Pedidos_Dayleth_Boutique.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showAlert("Archivo CSV exportado correctamente para análisis en Power BI o Excel.", "success");
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STOCK_STORAGE_KEY);
+      boutiqueServices = JSON.parse(JSON.stringify(initialBoutiqueServices));
+      boutiqueProducts = JSON.parse(JSON.stringify(initialBoutiqueProducts));
+      emailsSent = [];
+      orderNumber = 1;
+      cartItems = [];
+      selectedMailId = null;
+      showAlert("Datos de prueba reiniciados: stock restaurado e historial limpio.", "info");
+      renderAll();
+    }
+
+    function renderMailPage() {
+      checkExpiredOrders();
+      document.getElementById("navMailCount").textContent = String(emailsSent.length);
+      const listView = document.getElementById("mailListView");
+      const detailView = document.getElementById("mailDetailView");
+
+      renderBIIndicators();
+      renderOrdersTable();
+
+      if (emailsSent.length === 0) {
+        listView.innerHTML = `
+          <div class="mail-entry selected">
+            <div style="font-weight:700;font-size:0.86rem;">Sin pedidos aún</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">Haz un pedido en Checkout Simulado</div>
+          </div>
+        `;
+        detailView.innerHTML = `
+          <div style="font-size:0.84rem;color:var(--text-muted);"><strong>De:</strong> Dayleth Boutique &lt;pedidos@daylethboutique.com&gt;</div>
+          <div style="font-size:0.84rem;color:var(--text-muted);"><strong>Para:</strong> —</div>
+          <h2 style="font-size:1.05rem;margin:8px 0;">Esperando envío de constancia simulada</h2>
+          <div class="mail-paper">
+            Completa tus datos en <strong>Checkout Simulado</strong> y confirma el pedido de prueba para generar la constancia con identificador único y validar el plazo de 24 horas.
+          </div>
+        `;
+        return;
+      }
+
+      if (!selectedMailId) {
+        selectedMailId = emailsSent[0].id;
+      }
+
+      listView.innerHTML = emailsSent
+        .map((m) => {
+          const label =
+            m.status === "CONFIRMADO"
+              ? "Pedido confirmado"
+              : m.status === "PENDIENTE DE CONFIRMACIÓN"
+              ? "Pendiente (24h)"
+              : "Pedido rechazado";
+          return `
+            <button class="mail-entry ${m.id === selectedMailId ? "selected" : ""}" onclick="pickMail('${m.id}')">
+              <div style="font-weight:700;font-size:0.84rem;">
+                ${label} · ${m.orderCode}
+              </div>
+              <div style="font-size:0.74rem;color:var(--text-muted);">Para: ${m.to} · ${m.channel || "Web"}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${m.date}</div>
+            </button>
+          `;
+        })
+        .join("");
+
+      const mail = emailsSent.find((m) => m.id === selectedMailId) || emailsSent[0];
+      const isConfirmed = mail.status === "CONFIRMADO";
+      const isPending = mail.status === "PENDIENTE DE CONFIRMACIÓN";
+
+      const itemRows = mail.items
+        .map(
+          (i) =>
+            `<li>[${i.id} · ${i.kind}] ${i.name} (${i.category}) — Cant.: ${i.quantity} × $${i.price.toFixed(2)} = $${(i.price * i.quantity).toFixed(2)}</li>`
+        )
+        .join("");
+
+      const badgeClass = isConfirmed ? "ok" : isPending ? "pending" : "no";
+      const badgeText = isConfirmed
+        ? "PEDIDO SIMULADO CONFIRMADO"
+        : isPending
+        ? "PENDIENTE DE CONFIRMACIÓN (24 HORAS)"
+        : "PEDIDO RECHAZADO";
+
+      const actionButtonsHtml = isPending
+        ? `
+          <div class="mail-action-box">
+            <button type="button" class="btn-confirm-pay" onclick="confirmOrderByClient('${mail.id}')">
+              Confirmar pedido
+            </button>
+            <button type="button" class="btn-deadline-badge" disabled>
+              Tienes hasta 24 horas para confirmar el pedido, de lo contrario será rechazado (${formatRemainingTime(mail.expiresAt)})
+            </button>
+          </div>
+        `
+        : "";
+
+      detailView.innerHTML = `
+        <div style="font-size:0.84rem;color:var(--text-muted);"><strong>Identificador:</strong> ${mail.orderCode} · <strong>Canal:</strong> ${mail.channel || "Catálogo Web"} · <strong>Fecha:</strong> ${mail.date}</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);"><strong>De:</strong> Dayleth Boutique &lt;pedidos@daylethboutique.com&gt;</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);"><strong>Para:</strong> ${mail.customer} &lt;${mail.to}&gt;</div>
+        <h2 style="font-size:1.08rem;margin:8px 0;">
+          ${isConfirmed ? "Constancia de Pedido Confirmado (Simulado) — Dayleth Boutique" : isPending ? "Confirma tu pedido en las próximas 24 horas — Dayleth Boutique" : "Aviso: Pedido Rechazado — Dayleth Boutique"} (${mail.orderCode})
+        </h2>
+        <div class="mail-paper">
+          <span class="status-tag ${badgeClass}">${badgeText}</span>
+          <p style="margin-bottom:6px;font-size:0.84rem;"><strong>Resultado registrado:</strong> ${mail.paymentResult || mail.status}</p>
+          ${
+            isConfirmed
+              ? `<p style="margin-bottom:10px;">Hola <strong>${mail.customer}</strong>, tu <strong>${mail.orderCode}</strong> ha sido <strong>CONFIRMADO</strong> (${mail.confirmedAt || mail.date}). Medio registrado: <strong>${mail.paymentDetail}</strong>. <em>(Registro académico simulado; no acredita pago bancario real).</em></p>`
+              : isPending
+              ? `<p style="margin-bottom:10px;">Hola <strong>${mail.customer}</strong>, hemos registrado tu solicitud <strong>${mail.orderCode}</strong>. Medio registrado: <strong>${mail.paymentDetail}</strong>. Por favor confirma tu pedido antes de que se cumplan 24 horas.</p>`
+              : `<p style="margin-bottom:10px;">Hola <strong>${mail.customer}</strong>, tu <strong>${mail.orderCode}</strong> fue <strong>RECHAZADO</strong>. ${mail.rejectionReason || ""} Medio registrado: <strong>${mail.paymentDetail}</strong>.</p>`
+          }
+          <ul style="padding-left:18px;margin-bottom:10px;">${itemRows}</ul>
+          <p><strong>Total del pedido:</strong> $${mail.total.toFixed(2)} (Subtotal $${mail.subtotal.toFixed(2)} + IVA 15% $${mail.tax.toFixed(2)})</p>
+          ${actionButtonsHtml}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderCatalogCards();
+      renderCartDrawer();
+      renderCheckoutRecap();
+      renderMailPage();
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const confirmParamId = urlParams.get("confirmar");
+    if (confirmParamId) {
+      confirmOrderByClient(confirmParamId);
+      window.history.replaceState({}, document.title, window.location.pathname + "#correo");
+    }
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (["inicio", "catalogo", "checkout", "correo"].includes(initialHash)) {
+      navigateTo(initialHash);
+    }
+
+    setInterval(renderMailPage, 60000);
+    renderAll();
+  </script>
+</body>
+</html>
